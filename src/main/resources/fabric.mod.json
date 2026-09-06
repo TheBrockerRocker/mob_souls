@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "mob_souls",
+	"version": "${version}",
+	"name": "mob_souls",
+	"description": "In this mod you can steal the power of the mobs",
+	"authors": [
+		"The Brocker Rocker"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/mob_souls/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.brocker.mob_souls.mobSouls"
+		],
+		"client": [
+			"net.brocker.mob_souls.mobSoulsClient"
+		],
+		"fabric-datagen": [
+			"net.brocker.mob_souls.mobSoulsDataGenerator"
+		]
+	},
+	"mixins": [
+		"mob_souls.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
