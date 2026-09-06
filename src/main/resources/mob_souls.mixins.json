@@ -1,14 +1,16 @@
 {
-	"required": true,
-	"package": "net.brocker.mob_souls.mixin",
-	"compatibilityLevel": "JAVA_25",
-	"mixins": [
-		"FallDamageMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
+  "required": true,
+  "package": "net.brocker.mob_souls.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "BlazeSwimMixin",
+    "FallDamageMixin",
+    "LavaSwimMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
 	}
 }

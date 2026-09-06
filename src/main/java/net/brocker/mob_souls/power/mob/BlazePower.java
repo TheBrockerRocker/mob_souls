@@ -11,7 +11,7 @@ public class BlazePower implements MobPower  {
 
     @Override
     public void tick(ServerPlayer player) {
-        player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE,40, 0, false, false));
+        player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE,40, 0, true, false));
     }
 
     @Override
