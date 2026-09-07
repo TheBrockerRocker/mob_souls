@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BSB",
+    "SMS",
+    "BSB"
+  ],
+  "key": {
+    "S": "minecraft:slime_block",
+    "B": "minecraft:slime",
+    "M": "minecraft:magma_cream"
+  },
+  "result": {
+    "id": "mob_souls:slime",
+    "count": 1
+  }
+}

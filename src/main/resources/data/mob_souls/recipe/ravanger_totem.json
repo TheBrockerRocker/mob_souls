@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GSG",
+    "LAL",
+    "LLL"
+  ],
+  "key": {
+    "G": "minecraft:goat_horn",
+    "A": "minecraft:golden_apple",
+    "S": "minecraft:saddle",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "mob_souls:ravager",
+    "count": 1
+  }
+}

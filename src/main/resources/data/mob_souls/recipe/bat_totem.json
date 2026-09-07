@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "MPM",
+    " I "
+  ],
+  "key": {
+    "I": "minecraft:potion_of_instant_health",
+    "P": "minecraft:potion_of_regeneration",
+    "M": "minecraft:glistering_melon"
+  },
+  "result": {
+    "id": "mob_souls:bat",
+    "count": 1
+  }
+}
