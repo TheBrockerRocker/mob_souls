@@ -2,10 +2,7 @@ package net.brocker.mob_souls;
 
 import com.mojang.brigadier.CommandDispatcher;
 import net.brocker.mob_souls.command.PowerCommand;
-import net.brocker.mob_souls.power.MobPower;
-import net.brocker.mob_souls.power.PlayerPowerTracker;
-import net.brocker.mob_souls.power.PrimaryAbilityPayload;
-import net.brocker.mob_souls.power.SecondaryAbilityPayload;
+import net.brocker.mob_souls.power.*;
 import net.brocker.mob_souls.power.mob.ChickenPower;
 import net.fabricmc.api.ModInitializer;
 
@@ -37,6 +34,8 @@ public class mobSouls implements ModInitializer {
 
 		PayloadTypeRegistry.serverboundPlay().register(PrimaryAbilityPayload.TYPE, PrimaryAbilityPayload.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(SecondaryAbilityPayload.TYPE, SecondaryAbilityPayload.CODEC);
+
+		PayloadTypeRegistry.clientboundPlay().register(LavaSwimSyncPayload.TYPE, LavaSwimSyncPayload.CODEC);
 
 		ServerPlayNetworking.registerGlobalReceiver(PrimaryAbilityPayload.TYPE, (payload, context) -> {
 			ServerPlayer player = context.player();

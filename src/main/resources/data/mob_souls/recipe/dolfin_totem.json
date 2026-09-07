@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "CHC",
+    "WSW"
+  ],
+  "key": {
+    "S": "minecraft:salmon",
+    "C": "minecraft:cod",
+    "H": "minecraft:heart_of_the_sea",
+    "W": "minecraft:water_bucket"
+  },
+  "result": {
+    "id": "mob_souls:dolphin",
+    "count": 1
+  }
+}

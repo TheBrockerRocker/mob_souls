@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "IPI",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:iron_block",
+    "P": "minecraft:poppy"
+  },
+  "result": {
+    "id": "mob_souls:iron_golem",
+    "count": 1
+  }
+}

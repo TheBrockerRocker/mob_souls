@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "BPB",
+    "BBB"
+  ],
+  "key": {
+    "P": "minecraft:blaze_powder",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "mob_souls:blaze",
+    "count": 1
+  }
+}

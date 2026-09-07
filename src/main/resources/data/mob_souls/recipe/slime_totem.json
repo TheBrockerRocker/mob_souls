@@ -8,7 +8,7 @@
   ],
   "key": {
     "S": "minecraft:slime_block",
-    "B": "minecraft:slime",
+    "B": "minecraft:slime_ball",
     "M": "minecraft:magma_cream"
   },
   "result": {

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CEC",
+    "ETE",
+    "CEC"
+  ],
+  "key": {
+    "T": "minecraft:totem_of_undying",
+    "E": "minecraft:emerald_block",
+    "C": "minecraft:composter"
+  },
+  "result": {
+    "id": "mob_souls:villager",
+    "count": 1
+  }
+}

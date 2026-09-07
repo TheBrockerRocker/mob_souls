@@ -7,9 +7,9 @@
     " I "
   ],
   "key": {
-    "I": "minecraft:potion_of_instant_health",
-    "P": "minecraft:potion_of_regeneration",
-    "M": "minecraft:glistering_melon"
+    "I": "minecraft:golden_carrot",
+    "P": "minecraft:golden_apple",
+    "M": "minecraft:glistering_melon_slice"
   },
   "result": {
     "id": "mob_souls:bat",
