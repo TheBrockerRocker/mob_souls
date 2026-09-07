@@ -1,7 +1,6 @@
 package net.brocker.mob_souls.command;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
-import net.brocker.mob_souls.mobSouls;
 import net.brocker.mob_souls.power.mob.*;
 import net.brocker.mob_souls.power.PlayerPowerTracker;
 import net.minecraft.commands.Commands;
@@ -23,7 +22,7 @@ public class PowerCommand {
                             else if (mob.contains("dolfin")) {PlayerPowerTracker.setPower(player, new DolfinPower());}
                             else if (mob.contains("shulker")) {PlayerPowerTracker.setPower(player, new ShulkerPower());}
                             else if (mob.contains("villager")) {PlayerPowerTracker.setPower(player, new VillagerPower());}
-                            else if (mob.contains("ravenger")) {PlayerPowerTracker.setPower(player, new RavengerPower());}
+                            else if (mob.contains("ravenger")) {PlayerPowerTracker.setPower(player, new RavangerPower());}
                             else if (mob.contains("slime")) {PlayerPowerTracker.setPower(player, new SlimePower());}
                             else if (mob.contains("blaze")) {PlayerPowerTracker.setPower(player, new BlazePower());}
                             else {context.getSource().sendFailure(net.minecraft.network.chat.Component.literal("Unknown mob: " + mob));}

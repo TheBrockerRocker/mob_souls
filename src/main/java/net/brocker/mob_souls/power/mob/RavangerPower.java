@@ -9,7 +9,7 @@ import net.minecraft.world.effect.MobEffects;
 
 import static java.lang.Math.floor;
 
-public class RavengerPower implements MobPower {
+public class RavangerPower implements MobPower {
 
     public void onPrimary(ServerPlayer player) {
         Long time = player.level().getGameTime();

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FFF",
+    "FEF",
+    "FFF"
+  ],
+  "key": {
+    "F": "minecraft:feather",
+    "E": "minecraft:egg"
+  },
+  "result": {
+    "id": "mob_souls:chicken",
+    "count": 1
+  }
+}

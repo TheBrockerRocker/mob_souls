@@ -33,6 +33,8 @@ public class mobSouls implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		MobTotemItem.registerAll();
+
 		PayloadTypeRegistry.serverboundPlay().register(PrimaryAbilityPayload.TYPE, PrimaryAbilityPayload.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(SecondaryAbilityPayload.TYPE, SecondaryAbilityPayload.CODEC);
 
