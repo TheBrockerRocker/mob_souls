@@ -5,6 +5,8 @@ import net.brocker.mob_souls.power.MobPower;
 import net.brocker.mob_souls.power.PlayerCooldownTracker;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -30,8 +32,10 @@ public class ShulkerPower implements MobPower {
         if (PlayerCooldownTracker.hasCooldown(player, time, "float")) {
             if (!SHOTS.containsKey(player.getUUID())) {
                 SHOTS.put(player.getUUID(), 10);
+                player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SHULKER_BOX_CLOSE, SoundSource.PLAYERS);
             } else if (SHOTS.get(player.getUUID()) != 10) {
                 SHOTS.put(player.getUUID(), 10);
+                player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SHULKER_BOX_CLOSE, SoundSource.PLAYERS);
             }
             PlayerCooldownTracker.setCooldown(player, time , 2400L,  "float");
         } else {player.sendSystemMessage(Component.literal("cooldown: " + (int)(floor((double) PlayerCooldownTracker.getCooldown(player, time, "float") /20))+ " seconds."), true);}
@@ -43,6 +47,7 @@ public class ShulkerPower implements MobPower {
             if (SHOTS.get(player.getUUID()) > 0) {
                 SHOTS.put(player.getUUID(), SHOTS.get(player.getUUID()) - 1);
                 entity.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 40 , 3));
+                player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SHULKER_BULLET_HIT, SoundSource.PLAYERS);
                 player.sendSystemMessage(Component.literal("Shots left: " + SHOTS.get(player.getUUID())), true);
             }
         }

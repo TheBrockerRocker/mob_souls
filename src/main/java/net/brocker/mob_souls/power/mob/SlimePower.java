@@ -5,6 +5,8 @@ import net.brocker.mob_souls.power.MobPower;
 import net.brocker.mob_souls.power.PlayerCooldownTracker;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 
 import static java.lang.Math.floor;
 
@@ -25,6 +27,7 @@ public class SlimePower implements MobPower {
         if (PlayerCooldownTracker.hasCooldown(player, player.level().getGameTime(), "bounce")) {
             LaunchTracker.setLaunchHeight(player, player.getY());
             player.setDeltaMovement(player.getDeltaMovement().x, LAUNCH_VELOCITY, player.getDeltaMovement().z);
+            player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SLIME_JUMP, SoundSource.PLAYERS);
             player.hurtMarked = true;
             PlayerCooldownTracker.setCooldown(player, player.level().getGameTime(), 200L, "bounce");
         } else {player.sendSystemMessage(Component.literal("cooldown: " + (int)(floor((double) PlayerCooldownTracker.getCooldown(player, player.level().getGameTime(), "bounce") /20))+ " seconds."), true);}
