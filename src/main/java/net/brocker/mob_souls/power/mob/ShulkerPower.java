@@ -29,7 +29,7 @@ public class ShulkerPower implements MobPower {
     @Override
     public void onPrimary(ServerPlayer player) {
         long time = player.level().getGameTime();
-        if (PlayerCooldownTracker.hasCooldown(player, time, "float")) {
+        if (PlayerCooldownTracker.hasCooldown(player, time, "float") || player.isCreative()) {
             if (!SHOTS.containsKey(player.getUUID())) {
                 SHOTS.put(player.getUUID(), 10);
                 player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SHULKER_BOX_CLOSE, SoundSource.PLAYERS);
@@ -37,7 +37,7 @@ public class ShulkerPower implements MobPower {
                 SHOTS.put(player.getUUID(), 10);
                 player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SHULKER_BOX_CLOSE, SoundSource.PLAYERS);
             }
-            PlayerCooldownTracker.setCooldown(player, time , 2400L,  "float");
+            if (!player.isCreative()){PlayerCooldownTracker.setCooldown(player, time , 2400L,  "float");}
         } else {player.sendSystemMessage(Component.literal("cooldown: " + (int)(floor((double) PlayerCooldownTracker.getCooldown(player, time, "float") /20))+ " seconds."), true);}
     }
 

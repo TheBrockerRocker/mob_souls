@@ -24,12 +24,12 @@ public class SlimePower implements MobPower {
 
     @Override
     public void onPrimary(ServerPlayer player) {
-        if (PlayerCooldownTracker.hasCooldown(player, player.level().getGameTime(), "bounce")) {
+        if (PlayerCooldownTracker.hasCooldown(player, player.level().getGameTime(), "bounce") || player.isCreative()) {
             LaunchTracker.setLaunchHeight(player, player.getY());
             player.setDeltaMovement(player.getDeltaMovement().x, LAUNCH_VELOCITY, player.getDeltaMovement().z);
             player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SLIME_JUMP, SoundSource.PLAYERS);
             player.hurtMarked = true;
-            PlayerCooldownTracker.setCooldown(player, player.level().getGameTime(), 200L, "bounce");
+            if(!player.isCreative()){PlayerCooldownTracker.setCooldown(player, player.level().getGameTime(), 200L, "bounce");}
         } else {player.sendSystemMessage(Component.literal("cooldown: " + (int)(floor((double) PlayerCooldownTracker.getCooldown(player, player.level().getGameTime(), "bounce") /20))+ " seconds."), true);}
     }
 }
