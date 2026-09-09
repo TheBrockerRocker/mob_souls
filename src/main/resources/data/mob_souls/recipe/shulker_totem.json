@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WPW",
+    "PEP",
+    "DPD"
+  ],
+  "key": {
+    "W": "minecraft:potion",
+    "P": "minecraft:ender_pearl",
+    "E": "minecraft:ender_chest",
+    "D": "minecraft:purple_dye"
+  },
+  "result": {
+    "id": "mob_souls:shulker",
+    "count": 1
+  }
+}
