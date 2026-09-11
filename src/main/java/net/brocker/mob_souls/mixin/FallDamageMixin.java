@@ -30,10 +30,14 @@ public class FallDamageMixin {
 		}
 		if (self instanceof ServerPlayer player) {
 			MobPower power = PlayerPowerTracker.getPower(player);
-			if (power != null && power.toString().contains("Chicken")) {
-				mobSouls.LOGGER.info("Contains chicken");
-				cir.setReturnValue(false);
-				cir.cancel();
+			if (power != null){
+				if (power.toString().contains("Chicken")) {
+					cir.setReturnValue(false);
+					cir.cancel();
+				} else if (power.toString().contains("Blaze") && (player.isInLava()||player.isInWater())) {
+					cir.setReturnValue(false);
+					cir.cancel();
+				}
 			}
 //			if (power != null && power.onFallDamage(player, fallDistance)) {
 //				mobSouls.LOGGER.info("Fall damage has been set");

@@ -39,7 +39,7 @@ public abstract class LavaSwimMixin {
             if (hasLavaSwim && player.level().getFluidState(player.blockPosition()).is(FluidTags.LAVA)) {
                 boolean isFalling = player.getDeltaMovement().y <= 0.0;
                 double oldY = player.getY();
-                this.travelInWater(input, this.getEffectiveGravity() * 2, isFalling, oldY);
+                this.travelInWater(input, this.getEffectiveGravity() * 3, false, oldY);
                 ci.cancel();
             }
         }
