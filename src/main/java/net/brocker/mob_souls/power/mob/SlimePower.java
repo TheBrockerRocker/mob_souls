@@ -15,11 +15,9 @@ public class SlimePower implements MobPower {
 
     @Override
     public void onGrant(ServerPlayer player) {
-        PlayerCooldownTracker.setCooldown(player, player.level().getGameTime(), 0L, "bounce");
-    }
-    @Override
-    public void onRevoke(ServerPlayer player) {
-        PlayerCooldownTracker.setCooldown(player, player.level().getGameTime(), 0L, "bounce");
+        if (!PlayerCooldownTracker.hasTypeCooldown(player, "shield")) {
+            PlayerCooldownTracker.setCooldown(player, player.level().getGameTime(), 0L, "shield");
+        }
     }
 
     @Override

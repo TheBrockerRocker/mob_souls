@@ -14,7 +14,9 @@ import static java.lang.Math.floor;
 public class BatPower implements MobPower {
 
     public void onGrant(ServerPlayer player) {
-        PlayerCooldownTracker.setCooldown(player,player.level().getGameTime(),0L, "vampire" );
+        if (PlayerCooldownTracker.hasTypeCooldown(player, "vampire")) {
+            PlayerCooldownTracker.setCooldown(player, player.level().getGameTime(), 0L, "vampire");
+        }
     }
 
     @Override

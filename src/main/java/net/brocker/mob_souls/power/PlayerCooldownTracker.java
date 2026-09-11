@@ -36,4 +36,9 @@ public class PlayerCooldownTracker {
         long key = generateKey(player, word);
         COOLDOWN.put(key, time+ticks);
     }
+
+    public static boolean hasTypeCooldown(ServerPlayer player, String word) {
+        long key = generateKey(player, word);
+        return COOLDOWN.containsKey(key);
+    }
 }

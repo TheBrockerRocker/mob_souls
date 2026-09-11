@@ -23,7 +23,12 @@ public class ShulkerPower implements MobPower {
 
     @Override
     public void onGrant(ServerPlayer player) {
-        SHOTS.put(player.getUUID(), 0);
+        if (!PlayerCooldownTracker.hasTypeCooldown(player, "shield")) {
+            PlayerCooldownTracker.setCooldown(player, player.level().getGameTime(), 0L, "shield");
+        }
+        if (!SHOTS.containsKey(player.getUUID())) {
+            SHOTS.put(player.getUUID(), 0);
+        }
     }
 
     @Override
@@ -37,8 +42,12 @@ public class ShulkerPower implements MobPower {
                 SHOTS.put(player.getUUID(), 10);
                 player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SHULKER_BOX_CLOSE, SoundSource.PLAYERS);
             }
-            if (!player.isCreative()){PlayerCooldownTracker.setCooldown(player, time , 2400L,  "float");}
-        } else {player.sendSystemMessage(Component.literal("cooldown: " + (int)(floor((double) PlayerCooldownTracker.getCooldown(player, time, "float") /20))+ " seconds."), true);}
+            if (!player.isCreative()) {
+                PlayerCooldownTracker.setCooldown(player, time, 2400L, "float");
+            }
+        } else {
+            player.sendSystemMessage(Component.literal("cooldown: " + (int) (floor((double) PlayerCooldownTracker.getCooldown(player, time, "float") / 20)) + " seconds."), true);
+        }
     }
 
     @Override
@@ -46,15 +55,11 @@ public class ShulkerPower implements MobPower {
         if (SHOTS.containsKey(player.getUUID())) {
             if (SHOTS.get(player.getUUID()) > 0) {
                 SHOTS.put(player.getUUID(), SHOTS.get(player.getUUID()) - 1);
-                entity.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 40 , 3));
+                entity.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 40, 3));
                 player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SHULKER_BULLET_HIT, SoundSource.PLAYERS);
                 player.sendSystemMessage(Component.literal("Shots left: " + SHOTS.get(player.getUUID())), true);
             }
         }
     }
-
-    @Override
-    public void onRevoke(ServerPlayer player) {
-        SHOTS.put(player.getUUID(), 0);
-    }
 }
+

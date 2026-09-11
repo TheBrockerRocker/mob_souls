@@ -26,4 +26,10 @@ public class RavangerPower implements MobPower {
     public void onRevoke(ServerPlayer player) {
         player.removeEffect(MobEffects.ABSORPTION);
     }
+    @Override
+    public void onGrant(ServerPlayer player) {
+        if (!PlayerCooldownTracker.hasTypeCooldown(player, "shield")) {
+            PlayerCooldownTracker.setCooldown(player, player.level().getGameTime(), 0L, "shield");
+        }
+    }
 }
