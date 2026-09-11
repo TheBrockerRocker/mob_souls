@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "mob_souls:item/chicken_totem"
+    "layer0": "mob_souls:item/slime_totem"
   }
 }

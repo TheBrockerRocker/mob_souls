@@ -10,6 +10,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -32,6 +35,7 @@ public class MobTotemItem extends Item {
             if (power != null) {
                 PlayerPowerTracker.setPower(serverPlayer, power);
                 player.getItemInHand(hand).shrink(1);
+                player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS);
             } else {PlayerPowerTracker.setPower(serverPlayer,new StevePower());}
         }
         return InteractionResult.SUCCESS;
