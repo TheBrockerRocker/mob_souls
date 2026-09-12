@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "BBB",
+    "ASA"
+  ],
+  "key": {
+    "B": "minecraft:bone",
+    "S": "minecraft:armadillo_scute",
+    "A": "minecraft:wolf_armor"
+  },
+  "result": {
+    "id": "mob_souls:wolf",
+    "count": 1
+  }
+}

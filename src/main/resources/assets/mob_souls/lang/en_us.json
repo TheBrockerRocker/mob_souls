@@ -11,10 +11,12 @@
   "item.mob_souls.phantom": "Phantom Totem",
   "item.mob_souls.witch": "Witch Totem",
   "item.mob_souls.cow": "Cow Totem",
+  "item.mob_souls.wolf": "Wolf Totem",
+  "item.mob_souls.spider": "Spider Totem",
+  "item.mob_souls.pufferfish": "Pufferfish Totem",
   "item.mob_souls.bat": "Bat Totem",
 
   "key.category.mob_souls.abilities": "Mob Power Abilities",
   "key.mob_souls.primary": "Primary Ability",
   "key.mob_souls.secondary": "Secondary Ability"
-
 }
