@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "LPL",
+    "MLM"
+  ],
+  "key": {
+    "M": "minecraft:milk_bucket",
+    "L": "minecraft:leather",
+    "P": "minecraft:potion"
+  },
+  "result": {
+    "id": "mob_souls:cow",
+    "count": 1
+  }
+}

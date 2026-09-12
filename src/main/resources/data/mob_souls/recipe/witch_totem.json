@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RHR",
+    "SBS",
+    "GRP"
+  ],
+  "key": {
+    "H": "minecraft:leather_helmet",
+    "B": "minecraft:glass_bottle",
+    "G": "minecraft:glowstone_dust",
+    "S": "minecraft:sugar",
+    "R": "minecraft:redstone",
+    "P": "minecraft:gunpowder"
+  },
+  "result": {
+    "id": "mob_souls:witch",
+    "count": 1
+  }
+}

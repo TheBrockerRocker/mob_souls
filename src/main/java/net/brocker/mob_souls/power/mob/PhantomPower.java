@@ -14,7 +14,12 @@ public class PhantomPower implements MobPower {
 
     @Override
     public void onGrant(ServerPlayer player) {
-        mobSouls.LOGGER.info("gave phantom power!");
+        if (!PlayerCooldownTracker.hasTypeCooldown(player, "rocket")) {
+            PlayerCooldownTracker.setCooldown(player, player.level().getGameTime(), 0L, "rocket");
+        }
+        if (!PlayerCooldownTracker.hasTypeCooldown(player, "lift")) {
+            PlayerCooldownTracker.setCooldown(player, player.level().getGameTime(), 0L, "lift");
+        }
     }
 
     @Override
@@ -27,7 +32,7 @@ public class PhantomPower implements MobPower {
         Long time = player.level().getGameTime();
         Vec3 look = player.getLookAngle();
         double boost = 2;
-        if (PlayerCooldownTracker.hasCooldown(player,time, "rocket")) {
+        if (PlayerCooldownTracker.hasCooldown(player,time, "rocket") || player.isCreative()) {
             player.setDeltaMovement(player.getKnownMovement().add(look.scale(boost)));
             player.hurtMarked = true;
             PlayerCooldownTracker.setCooldown(player, time, 6000L, "rocket");

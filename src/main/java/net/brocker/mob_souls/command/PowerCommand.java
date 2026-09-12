@@ -26,6 +26,8 @@ public class PowerCommand {
                             else if (mob.contains("slime")) {PlayerPowerTracker.setPower(player, new SlimePower());}
                             else if (mob.contains("blaze")) {PlayerPowerTracker.setPower(player, new BlazePower());}
                             else if (mob.contains("phantom")) {PlayerPowerTracker.setPower(player, new PhantomPower());}
+                            else if (mob.contains("cow")) {PlayerPowerTracker.setPower(player, new CowPower());}
+                            else if (mob.contains("witch")) {PlayerPowerTracker.setPower(player, new WitchPower());}
                             else {context.getSource().sendFailure(net.minecraft.network.chat.Component.literal("Unknown mob: " + mob));}
                             return 1;
                         })
