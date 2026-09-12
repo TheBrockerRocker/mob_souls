@@ -61,5 +61,10 @@ public class ShulkerPower implements MobPower {
             }
         }
     }
+
+    @Override
+    public String getId() {
+        return "shulker";
+    }
 }
 

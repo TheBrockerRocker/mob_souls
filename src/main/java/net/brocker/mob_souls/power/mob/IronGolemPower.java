@@ -34,4 +34,9 @@ public class IronGolemPower implements MobPower {
             PlayerCooldownTracker.setCooldown(player, player.level().getGameTime(), 0L, "shield");
         }
     }
+
+    @Override
+    public String getId() {
+        return "iron_golem";
+    }
 }

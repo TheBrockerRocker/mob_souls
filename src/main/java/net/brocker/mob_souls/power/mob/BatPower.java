@@ -31,4 +31,9 @@ public class BatPower implements MobPower {
             } else {player.sendSystemMessage(Component.literal("Max Hp"), true);}
         }else {player.sendSystemMessage(Component.literal("cooldown: " + (int)(floor((double) PlayerCooldownTracker.getCooldown(player, time, "vampire") /20))+ " seconds."), true);}
     }
+
+    @Override
+    public String getId() {
+        return "bat";
+    }
 }

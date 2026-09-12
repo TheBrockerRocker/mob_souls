@@ -16,4 +16,9 @@ public void tick(ServerPlayer player) {
         player.removeEffect(MobEffects.LUCK);
         player.removeEffect(MobEffects.HERO_OF_THE_VILLAGE);
     }
+
+    @Override
+    public String getId() {
+        return "villager";
+    }
 }

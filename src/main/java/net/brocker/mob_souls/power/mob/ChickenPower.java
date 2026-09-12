@@ -9,7 +9,8 @@ public class ChickenPower implements MobPower {
         return true;
     }
 
-    public static void init_() {
-        System.out.println("test");
+    @Override
+    public String getId() {
+        return "chicken";
     }
 }

@@ -41,4 +41,6 @@ public interface MobPower {
     default void onArrowHit(ServerPlayer player, LivingEntity entity) {
 
     };
+
+    String getId();
 }

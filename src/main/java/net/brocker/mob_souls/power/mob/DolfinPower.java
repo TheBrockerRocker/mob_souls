@@ -18,4 +18,9 @@ public class DolfinPower implements MobPower {
         player.removeEffect(MobEffects.DOLPHINS_GRACE);
         player.removeEffect(MobEffects.WATER_BREATHING);
     }
+
+    @Override
+    public String getId() {
+        return "dolphin";
+    }
 }

@@ -30,4 +30,9 @@ public class SlimePower implements MobPower {
             if(!player.isCreative()){PlayerCooldownTracker.setCooldown(player, player.level().getGameTime(), 200L, "bounce");}
         } else {player.sendSystemMessage(Component.literal("cooldown: " + (int)(floor((double) PlayerCooldownTracker.getCooldown(player, player.level().getGameTime(), "bounce") /20))+ " seconds."), true);}
     }
+
+    @Override
+    public String getId() {
+        return "slime";
+    }
 }

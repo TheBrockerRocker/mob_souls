@@ -1,11 +1,14 @@
 package net.brocker.mob_souls;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.serialization.Codec;
 import net.brocker.mob_souls.command.PowerCommand;
 import net.brocker.mob_souls.power.*;
 import net.brocker.mob_souls.power.mob.ChickenPower;
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -51,6 +54,8 @@ public class mobSouls implements ModInitializer {
 				power.onSecondary(player);
 			}
 		});
+
+		MobPowerId.init_();
 
 
 		CommandRegistrationCallback.EVENT.register((dispatcher,

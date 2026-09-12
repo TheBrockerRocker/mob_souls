@@ -14,8 +14,16 @@ public class BlazePower implements MobPower  {
         player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE,40, 0, true, false));
     }
 
+
+
     @Override
     public void onRevoke(ServerPlayer player) {
         player.removeEffect(MobEffects.FIRE_RESISTANCE);
     }
+
+    @Override
+    public String getId() {
+        return "blaze";
+    }
+
 }
