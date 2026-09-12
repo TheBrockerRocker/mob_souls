@@ -4,6 +4,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.serialization.Codec;
 import net.brocker.mob_souls.command.PowerCommand;
 import net.brocker.mob_souls.power.*;
+import net.brocker.mob_souls.power.mob.BlazePower;
 import net.brocker.mob_souls.power.mob.ChickenPower;
 import net.fabricmc.api.ModInitializer;
 
@@ -11,8 +12,10 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.resources.Identifier;
@@ -22,6 +25,8 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import static net.brocker.mob_souls.MobPowerId.POWER_ID;
 
 public class mobSouls implements ModInitializer {
 	public static final String MOD_ID = "mob_souls";
@@ -53,6 +58,18 @@ public class mobSouls implements ModInitializer {
 			if (power != null) {
 				power.onSecondary(player);
 			}
+		});
+
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+			ServerPlayer player = handler.getPlayer();
+			MobPower power = PlayerPowerTracker.getPower(player);
+			boolean isBlaze = power instanceof BlazePower;
+			ServerPlayNetworking.send(player, new LavaSwimSyncPayload(isBlaze));
+		});
+
+		ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {
+			String id = oldPlayer.getAttachedOrElse(POWER_ID, "steve");
+			newPlayer.setAttached(POWER_ID, id);
 		});
 
 		MobPowerId.init_();

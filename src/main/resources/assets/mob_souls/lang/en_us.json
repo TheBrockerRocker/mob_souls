@@ -8,5 +8,11 @@
   "item.mob_souls.blaze": "Blaze Totem",
   "item.mob_souls.slime": "Slime Totem",
   "item.mob_souls.villager": "Villager Totem",
-  "item.mob_souls.bat": "Bat Totem"
+  "item.mob_souls.phantom": "Phantom Totem",
+  "item.mob_souls.bat": "Bat Totem",
+
+  "key.category.mob_souls.abilities": "Mob Power Abilities",
+  "key.mob_souls.primary": "Primary Ability",
+  "key.mob_souls.secondary": "Secondary Ability"
+
 }

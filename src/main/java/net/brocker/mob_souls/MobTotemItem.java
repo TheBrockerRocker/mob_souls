@@ -51,7 +51,8 @@ public class MobTotemItem extends Item {
             {"ravager", "ravager"},
             {"shulker", "shulker"},
             {"slime", "slime"},
-            {"villager", "villager"}
+            {"villager", "villager"},
+            {"phantom", "phantom"}
     };
 
     public static void registerAll() {

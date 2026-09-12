@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MMM",
+    "MFM",
+    "RRR"
+  ],
+  "key": {
+    "M": "minecraft:phantom_membrane",
+    "R": "minecraft:firework_rocket",
+    "F": "minecraft:feather"
+  },
+  "result": {
+    "id": "mob_souls:phantom",
+    "count": 1
+  }
+}

@@ -20,6 +20,7 @@ public class MobPowerRegistry {
         POWERS.put("shulker", new ShulkerPower());
         POWERS.put("slime", new SlimePower());
         POWERS.put("villager", new VillagerPower());
+        POWERS.put("phantom", new PhantomPower());
     }
 
     public static MobPower get(String mobId) {

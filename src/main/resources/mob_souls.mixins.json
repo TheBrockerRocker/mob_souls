@@ -5,7 +5,9 @@
   "mixins": [
     "BlazeSwimMixin",
     "FallDamageMixin",
-    "LavaSwimMixin"
+    "LavaSwimMixin",
+    "EntityAccessor",
+    "PhantomGlideMixin"
   ],
   "injectors": {
     "defaultRequire": 1
