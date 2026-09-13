@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DSD",
+    "DDD",
+    "LLL"
+  ],
+  "key": {
+    "S": "minecraft:saddle",
+    "D": "minecraft:string",
+    "L": "minecraft:lava_bucket"
+  },
+  "result": {
+    "id": "mob_souls:strider",
+    "count": 1
+  }
+}

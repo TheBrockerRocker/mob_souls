@@ -14,6 +14,11 @@
   "item.mob_souls.wolf": "Wolf Totem",
   "item.mob_souls.spider": "Spider Totem",
   "item.mob_souls.pufferfish": "Pufferfish Totem",
+  "item.mob_souls.breeze": "Breeze Totem",
+  "item.mob_souls.zombie": "Zombie Totem",
+  "item.mob_souls.creeper": "Creeper Totem",
+  "item.mob_souls.strider": "Strider Totem",
+  "item.mob_souls.skeleton": "Skeleton Totem",
   "item.mob_souls.bat": "Bat Totem",
 
   "key.category.mob_souls.abilities": "Mob Power Abilities",

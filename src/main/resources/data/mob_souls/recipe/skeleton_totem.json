@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "XBA",
+    "BWB"
+  ],
+  "key": {
+    "W": "minecraft:potion",
+    "B": "minecraft:bone",
+    "X": "minecraft:bow",
+    "A": "minecraft:arrow"
+
+  },
+  "result": {
+    "id": "mob_souls:skeleton",
+    "count": 1
+  }
+}

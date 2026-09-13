@@ -23,6 +23,9 @@ public class MobPowerRegistry {
         POWERS.put("phantom", new PhantomPower());
         POWERS.put("cow", new CowPower());
         POWERS.put("witch", new WitchPower());
+        POWERS.put("wolf", new WolfPower());
+        POWERS.put("spider", new SpiderPower());
+        POWERS.put("pufferfish", new PufferfishPower());
     }
 
     public static MobPower get(String mobId) {

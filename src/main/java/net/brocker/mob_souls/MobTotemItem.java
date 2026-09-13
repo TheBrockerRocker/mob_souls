@@ -54,6 +54,14 @@ public class MobTotemItem extends Item {
             {"villager", "villager"},
             {"witch", "witch"},
             {"cow", "cow"},
+            {"breeze", "breeze"},
+            {"creeper", "creeper"},
+            {"pufferfish", "pufferfish"},
+            {"skeleton", "skeleton"},
+            {"spider", "spider"},
+            {"strider", "strider"},
+            {"wolf", "wolf"},
+            {"zombie", "zombie"},
             {"phantom", "phantom"}
     };
 

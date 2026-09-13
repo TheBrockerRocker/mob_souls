@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FPF",
+    "WBW",
+    "FDF"
+  ],
+  "key": {
+    "F": "minecraft:pufferfish",
+    "P": "minecraft:poisonous_potato",
+    "W": "minecraft:potion",
+    "B": "minecraft:pufferfish_bucket",
+    "D": "minecraft:pointed_dripstone"
+
+  },
+  "result": {
+    "id": "mob_souls:pufferfish",
+    "count": 1
+  }
+}

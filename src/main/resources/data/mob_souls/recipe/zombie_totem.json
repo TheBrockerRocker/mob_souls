@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " H ",
+    "SRS",
+    "R R"
+  ],
+  "key": {
+    "H": "minecraft:zombie_head",
+    "S": "minecraft:iron_spear",
+    "R": "minecraft:rotten_flesh"
+
+  },
+  "result": {
+    "id": "mob_souls:zombie",
+    "count": 1
+  }
+}

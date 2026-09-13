@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "RWR",
+    "RRR"
+  ],
+  "key": {
+    "R": "minecraft:breeze_rod",
+    "W": "minecraft:wind_charge"
+  },
+  "result": {
+    "id": "mob_souls:breeze",
+    "count": 1
+  }
+}
