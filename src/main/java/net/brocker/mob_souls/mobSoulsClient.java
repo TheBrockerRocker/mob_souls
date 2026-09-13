@@ -2,7 +2,7 @@ package net.brocker.mob_souls;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.brocker.mob_souls.power.ClientPowerState;
-import net.brocker.mob_souls.power.LavaSwimSyncPayload;
+import net.brocker.mob_souls.power.PowerSyncPayload;
 import net.brocker.mob_souls.power.PrimaryAbilityPayload;
 import net.brocker.mob_souls.power.SecondaryAbilityPayload;
 import net.fabricmc.api.ClientModInitializer;
@@ -46,8 +46,9 @@ public class mobSoulsClient implements ClientModInitializer {
                 ClientPlayNetworking.send(new SecondaryAbilityPayload());
             }
         });
-        ClientPlayNetworking.registerGlobalReceiver(LavaSwimSyncPayload.TYPE, (payload, context) -> {
-            ClientPowerState.hasLavaSwimPower = payload.hasPower();
+        ClientPlayNetworking.registerGlobalReceiver(PowerSyncPayload.TYPE, (payload, context) -> {
+            ClientPowerState.hasLavaSwimPower = payload.hasLavaSwim();
+            ClientPowerState.HasAntiCobwebPower = payload.HasAntiCobweb();
         });
     }
 }

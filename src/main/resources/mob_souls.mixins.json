@@ -7,6 +7,8 @@
     "FallDamageMixin",
     "LavaSwimMixin",
     "EntityAccessor",
+    "SpiderWebImmunityMixin",
+    "SpiderClimbMixin",
     "PhantomGlideMixin"
   ],
   "injectors": {

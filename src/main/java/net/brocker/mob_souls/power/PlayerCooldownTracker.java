@@ -32,7 +32,6 @@ public class PlayerCooldownTracker {
         else return false;
     }
     public static void setCooldown(ServerPlayer player, long time, long ticks, String word) {
-        mobSouls.LOGGER.info("cooldown tracker");
         long key = generateKey(player, word);
         COOLDOWN.put(key, time+ticks);
     }

@@ -2,8 +2,10 @@ package net.brocker.mob_souls.power;
 
 import net.brocker.mob_souls.mobSouls;
 import net.brocker.mob_souls.power.mob.BlazePower;
+import net.brocker.mob_souls.power.mob.SpiderPower;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.monster.spider.Spider;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -18,12 +20,14 @@ public class PlayerPowerTracker {
         if (oldPower != null) {
             oldPower.onRevoke(player);
             boolean isBlaze = newPower instanceof BlazePower;
-            ServerPlayNetworking.send(player, new LavaSwimSyncPayload(isBlaze));
+            boolean isSpider = newPower instanceof SpiderPower;
+            ServerPlayNetworking.send(player, new PowerSyncPayload(isBlaze, isSpider));
         }
         player.setAttached(POWER_ID, newPower.getId());
         newPower.onGrant(player);
         boolean isBlaze = newPower instanceof BlazePower;
-        ServerPlayNetworking.send(player, new LavaSwimSyncPayload(isBlaze));
+        boolean isSpider = newPower instanceof SpiderPower;
+        ServerPlayNetworking.send(player, new PowerSyncPayload(isBlaze, isSpider));
     }
 
     public static MobPower getPower(ServerPlayer player) {

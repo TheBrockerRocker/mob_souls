@@ -6,6 +6,7 @@ import net.brocker.mob_souls.command.PowerCommand;
 import net.brocker.mob_souls.power.*;
 import net.brocker.mob_souls.power.mob.BlazePower;
 import net.brocker.mob_souls.power.mob.ChickenPower;
+import net.brocker.mob_souls.power.mob.SpiderPower;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -43,7 +44,7 @@ public class mobSouls implements ModInitializer {
 		PayloadTypeRegistry.serverboundPlay().register(PrimaryAbilityPayload.TYPE, PrimaryAbilityPayload.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(SecondaryAbilityPayload.TYPE, SecondaryAbilityPayload.CODEC);
 
-		PayloadTypeRegistry.clientboundPlay().register(LavaSwimSyncPayload.TYPE, LavaSwimSyncPayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(PowerSyncPayload.TYPE, PowerSyncPayload.CODEC);
 
 		ServerPlayNetworking.registerGlobalReceiver(PrimaryAbilityPayload.TYPE, (payload, context) -> {
 			ServerPlayer player = context.player();
@@ -64,7 +65,8 @@ public class mobSouls implements ModInitializer {
 			ServerPlayer player = handler.getPlayer();
 			MobPower power = PlayerPowerTracker.getPower(player);
 			boolean isBlaze = power instanceof BlazePower;
-			ServerPlayNetworking.send(player, new LavaSwimSyncPayload(isBlaze));
+			boolean isSpider = power instanceof SpiderPower;
+			ServerPlayNetworking.send(player, new PowerSyncPayload(isBlaze, isSpider));
 		});
 
 		ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {
