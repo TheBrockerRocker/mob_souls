@@ -24,7 +24,6 @@ public class WitchPower implements MobPower {
         Long time = player.level().getGameTime();
         int Effect = (int) Math.floor(Math.random()*19);
         if (PlayerCooldownTracker.hasCooldown(player, time, "buff") || player.isCreative()) {
-            mobSouls.LOGGER.info(String.valueOf(Effect));
             switch (Effect) {
                 case 0: {
                     player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 6000, 0, true, false));

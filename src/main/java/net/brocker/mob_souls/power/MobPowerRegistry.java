@@ -26,6 +26,8 @@ public class MobPowerRegistry {
         POWERS.put("wolf", new WolfPower());
         POWERS.put("spider", new SpiderPower());
         POWERS.put("pufferfish", new PufferfishPower());
+        POWERS.put("skeleton", new SkeletonPower());
+        POWERS.put("strider", new StriderPower());
     }
 
     public static MobPower get(String mobId) {
